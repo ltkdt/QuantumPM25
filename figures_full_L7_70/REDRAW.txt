@@ -1,0 +1,3 @@
+From your PM25Quantum project, replace PATH_TO_THIS_FOLDER with this exported output directory:
+python paper_figures_L7/plot.py --bundle PATH_TO_THIS_FOLDER --out paper_redrawn
+The output must be a NEW folder. Edit config_used.json to customize styling before redraw.

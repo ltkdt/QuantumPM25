@@ -1,0 +1,47 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ===== Editors / OS =====
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.bak
+*.orig
+*.rej
+
+# ===== Logs =====
+*.log
+
+# ===== Model binaries (checkpoints, fitted sklearn estimators) =====
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# ===== Full 5-seed run (results_5seed/) =====
+# Keep the provenance (protocol.json, manifest.json, calibration.csv,
+# selected_depths.csv, input_data.csv, metrics_test.csv, tables/,
+# source_snapshot/) and drop the bulk artifacts below.
+/results_5seed/jobs/
+/results_5seed/by_seed/
+/results_5seed/preprocessing/
+/results_5seed/reports/
+/results_5seed/predictions.csv
+/results_5seed/predictions_test.csv
+/results_5seed/training_curves.csv
+/results_5seed/metrics.csv
+/results_5seed/metrics_validation.csv
+
+# ===== Earlier / auxiliary runs (regenerable) =====
+/results/
+/results_L6_10/
+/results_full_L1_L10_70/
+

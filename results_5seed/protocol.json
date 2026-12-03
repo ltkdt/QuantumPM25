@@ -1,0 +1,41 @@
+{
+  "n_total": 1150,
+  "n_fit": 644,
+  "n_validation": 161,
+  "n_test": 345,
+  "train_ratio": 0.7,
+  "validation_fraction": 0.2,
+  "max_timestamp_gap_hours": 2.0,
+  "irregular_timestamp_gaps": 1,
+  "feature_names": [
+    "wave_mean_0",
+    "wave_std_0",
+    "wave_max_0",
+    "wave_mean_1",
+    "wave_std_1",
+    "wave_max_1",
+    "wave_mean_2",
+    "wave_std_2",
+    "wave_max_2",
+    "wave_mean_3",
+    "wave_std_3",
+    "wave_max_3",
+    "roll_mean",
+    "roll_std",
+    "spatial_consensus",
+    "sensor_val",
+    "hour",
+    "corr_peer_1",
+    "corr_peer_2",
+    "corr_peer_3"
+  ],
+  "feature_band_order": [
+    "a3",
+    "d3",
+    "d2",
+    "d1"
+  ],
+  "statistics_fit_on": "fit only; no refitting on validation/test",
+  "window": "24 observations, not necessarily 24 clock hours if data gaps exist",
+  "hybrid": "causal20 adaptation; differs from original full-series wavelet Hybrid"
+}

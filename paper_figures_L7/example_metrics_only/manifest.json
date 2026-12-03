@@ -1,0 +1,89 @@
+{
+  "method": "AmpVQC-L7",
+  "ratio": 0.7,
+  "metric_definitions": {
+    "Error": "Prediction - Ref",
+    "MAE": "mean(abs(Error))",
+    "RMSE": "sqrt(mean(Error**2))",
+    "Corr": "Pearson correlation",
+    "Bias": "mean(Error)",
+    "R2": "1 - sum(Error**2)/sum((Ref-mean(Ref))**2)",
+    "NRMSE": "100 * RMSE / mean(Ref)",
+    "NormBias": "100 * Bias / mean(Ref)",
+    "P95AE": "numpy.percentile(abs(Error),95), default linear interpolation",
+    "macro_mean": "unweighted arithmetic mean across available sensor rows; not pooled RMSE/R2"
+  },
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  },
+  "inputs": {
+    "metrics": [
+      {
+        "path": "/workspace/scratch/c44420fa1c80/upload/metrics.csv",
+        "sha256": "83eb209050437428b73bcb6c6d10b4d4ff900ecc450d48cfd5b26da5ab90d40f"
+      },
+      {
+        "path": "/workspace/scratch/c44420fa1c80/upload/metrics(1).csv",
+        "sha256": "12b6c5642df5abd296b32a440e0e326af7d15cdc1c077e87d661fbd92f902a63"
+      }
+    ],
+    "predictions": [],
+    "curves": []
+  },
+  "figures": [
+    {
+      "figure": "fig01_model_mae",
+      "status": "saved",
+      "caption": "Test MAE by method and sensor; fixed AmpVQC-L7, chronological train/test 70%/30%.",
+      "data": [
+        "metrics_all.csv"
+      ]
+    },
+    {
+      "figure": "fig06_depth_sensitivity",
+      "status": "saved",
+      "caption": "Descriptive test MAE across available VQC depths; the marked depth is a user-specified setting, not a test-selected optimum.",
+      "data": [
+        "metrics_all.csv"
+      ]
+    },
+    {
+      "figure": "fig02_test_timeseries",
+      "status": "skipped",
+      "reason": "Need predictions.csv containing AmpVQC-L7 at ratio=0.7"
+    },
+    {
+      "figure": "fig03_error_distribution",
+      "status": "skipped",
+      "reason": "Need predictions.csv containing AmpVQC-L7 at ratio=0.7"
+    },
+    {
+      "figure": "fig04_error_by_concentration",
+      "status": "skipped",
+      "reason": "Need predictions.csv containing AmpVQC-L7 at ratio=0.7"
+    },
+    {
+      "figure": "fig05_test_scatter",
+      "status": "skipped",
+      "reason": "Need predictions.csv containing AmpVQC-L7 at ratio=0.7"
+    },
+    {
+      "figure": "fig07_training_curves",
+      "status": "skipped",
+      "reason": "Need training_curves.csv with model=AmpVQC-L7"
+    },
+    {
+      "figure": "fig08_raw_context",
+      "status": "saved",
+      "caption": "Full raw dataset for context; the chronological train/test boundary is marked. This is not a test-performance figure.",
+      "data": [
+        "raw_input.csv"
+      ]
+    }
+  ],
+  "warnings": [],
+  "protocol_note": "This package plots existing results; it does not change preprocessing, validation, training or fix leakage. Fixed L is a user configuration, not evidence of validation-based depth selection."
+}

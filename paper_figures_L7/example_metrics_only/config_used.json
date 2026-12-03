@@ -1,0 +1,77 @@
+{
+  "layer": 7,
+  "ratio": 0.7,
+  "sensors": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "comparison_methods": [
+    "Uncalibrated",
+    "OffsetScale",
+    "LinearRegression",
+    "RandomForest",
+    "GradientBoosting",
+    "SVR",
+    "Hybrid (leak-fixed)",
+    "BR-only",
+    "MLP",
+    "AmpVQC-L1",
+    "AmpVQC-L2",
+    "AmpVQC-L3",
+    "AmpVQC-L4",
+    "AmpVQC-L5",
+    "AmpVQC-L6",
+    "AmpVQC-L7",
+    "AmpVQC-L8",
+    "AmpVQC-L9",
+    "AmpVQC-L10"
+  ],
+  "diagnostic_methods": [
+    "Uncalibrated",
+    "Hybrid (leak-fixed)",
+    "BR-only",
+    "MLP",
+    "AmpVQC-L7"
+  ],
+  "concentration_edges": [
+    0,
+    3,
+    5,
+    7,
+    10,
+    15,
+    30
+  ],
+  "dpi": 300,
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "font_family": "DejaVu Sans",
+  "font_size": 10,
+  "line_width": 1.2,
+  "scatter_size": 9,
+  "scatter_alpha": 0.5,
+  "figsize_comparison": [
+    12,
+    9
+  ],
+  "figsize_diagnostic": [
+    12,
+    8
+  ],
+  "colors": {
+    "Uncalibrated": "#999999",
+    "OffsetScale": "#bbbbbb",
+    "LinearRegression": "#708090",
+    "RandomForest": "#8c6bb1",
+    "GradientBoosting": "#a6761d",
+    "SVR": "#009e73",
+    "Hybrid (leak-fixed)": "#d55e00",
+    "BR-only": "#cc79a7",
+    "MLP": "#e69f00",
+    "AmpVQC-L7": "#0072b2"
+  }
+}

@@ -1,0 +1,49 @@
+--- /home/claude/ref_repo/repo/src/calibrator.py	2026-10-21 00:42:02.873061004 +0700
++++ pm25_ampvqc/src/calibrator.py	2026-10-21 01:09:49.641890824 +0700
+@@ -1,4 +1,5 @@
+ # src/calibrator.py
++import copy
+ import numpy as np
+ import pandas as pd
+ import pywt
+@@ -78,7 +79,7 @@
+         return max(trust_raw, self.min_trust_score)
+ 
+     def _extract_wavelet_features(self, series, wavelet='db1', level=3):
+-        coeffs = pywt.wavedec(series, wavelet, level=level)
++        coeffs = pywt.wavedec(np.array(series, dtype=float, copy=True), wavelet, level=level)
+         feats = {}
+         for i, cff in enumerate(coeffs):
+             feats[f'wave_mean_{i}'] = np.mean(np.abs(cff))
+@@ -109,7 +110,7 @@
+ 
+     def build_advanced_features(self, data, sensor, sensors, trust_scores=None, ref='Ref'):
+         feats = {}
+-        wavelet_feats = self._extract_wavelet_features(data[sensor].fillna(method='ffill'))
++        wavelet_feats = self._extract_wavelet_features(data[sensor].ffill())
+         feats.update(wavelet_feats)
+         feats['roll_mean'] = data[sensor].rolling(window=self.window_size, min_periods=1).mean()
+         feats['roll_std']  = data[sensor].rolling(window=self.window_size, min_periods=1).std()
+@@ -149,7 +150,22 @@
+             arr_scl = self.scaler.fit_transform(arr_imp)
+             model = self.build_adaptive_model(trust)
+             model.fit(arr_scl, df_corrected[ref])
++            # [LEAK FIX] keep per-sensor fitted objects for transform()
++            self.local_models[s] = (copy.deepcopy(self.imputer), copy.deepcopy(self.scaler), model, list(feats_df.columns))
+             preds = model.predict(arr_scl)
+             final_vals = min(0.8, trust)*df_corrected[s] + (1 - min(0.8, trust))*preds
+             calibrated[s] = final_vals
+         return pd.DataFrame(calibrated, index=df_corrected.index), self.trust_scores
++
++    # [LEAK FIX] method called by evaluation.py (commit b658a58) but missing from the repository.
++    def transform(self, data, sensors, ref='Ref'):
++        df = data.drop(columns=[ref], errors='ignore').copy()   # test reference is never used
++        df_corrected = self.apply_offset_scale(df, sensors)     # train-fitted offsets/scales
++        calibrated = {}
++        for s in sensors:
++            imputer, scaler, model, cols = self.local_models[s]
++            feats_df = self.build_advanced_features(df_corrected, s, sensors, self.trust_scores, ref)[cols]
++            preds = model.predict(scaler.transform(imputer.transform(feats_df)))
++            trust = self.trust_scores[s]                         # train-fitted trust
++            calibrated[s] = min(0.8, trust)*df_corrected[s] + (1 - min(0.8, trust))*preds
++        return pd.DataFrame(calibrated, index=df_corrected.index)

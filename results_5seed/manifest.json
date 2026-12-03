@@ -1,0 +1,90 @@
+{
+  "signature": "051acc08f29cdb0fb756441fe5600996956a5266da25e49bd5e6389e64d6b026",
+  "config": {
+    "data": "/home/sparc/workdir/sonnguyen/PM25Quantum/combined_data.csv",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "variants": [
+      "ry",
+      "no_cnot",
+      "z_only",
+      "ry_rz",
+      "rz_only"
+    ],
+    "sensors": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "baselines": [
+      "Uncalibrated",
+      "OffsetScale",
+      "LinearRegression",
+      "RandomForest",
+      "GradientBoosting",
+      "SVR",
+      "Hybrid-causal20",
+      "BR-only",
+      "MLP",
+      "Ridge-20",
+      "RF-20",
+      "GB-20",
+      "SVR-20"
+    ],
+    "ratio": 0.7,
+    "validation": 0.2,
+    "epochs": 400,
+    "eval_every": 5,
+    "lr": 0.01,
+    "weight_decay": 0.001,
+    "threads": 1,
+    "block": 24,
+    "bootstrap": 2000,
+    "data_sha256": "f3feb922251ad5d87ad4a7e80727fca8518ef410dfecc883233060c83d554e5c",
+    "source_sha256": {
+      "models.py": "51760ee4bfaee341f66db7e6f0882a8acea6f357332b38590924faae9008bd3e",
+      "plots.py": "7427b6d022a400b6c823af0a1a6144992b97ec434d5087dcdec46112cffbd7f9",
+      "inference_stats.py": "9968af62948861d9c87ea862280216cf7bea91340ca8bdf4f5a281fcf3fefcb6",
+      "preprocessing.py": "a83c5bc07a4bab010b799703893fa776641daa731d3e267ac59d2700169290d5",
+      "make_report.py": "b9239c1882dde7a1bc3c77fe77d433a04d360175d2b29339e867a95e925af821",
+      "features.py": "0070b18a8503584f41240ac8f8ed715ccfdedc70223315809bddc5ae3a582182",
+      "replay_neural.py": "8820ec6e889263cd3f1facebbc7df81dddf8addf336b15d83f17e7b41b35aa46",
+      "redraw_csv.py": "6c3ee9dff5576ec2f4d53a5d9ee701fc3268e12f3761015a813900d0ed47151a",
+      "run_sweep.py": "8d1f2b22f48d7548f5b7032836690bbe9f489c6f361b51289d04b6efe6aac558",
+      "plot_case.py": "3edaeda6438e2bb7cc031c9b1d87d63f14fb061ef93e5f80b3b4d01e118645ba"
+    }
+  },
+  "versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.10.0"
+  },
+  "python": "3.14.2 | packaged by Anaconda, Inc. | (main, Dec 19 2025, 11:49:32) [GCC 14.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "created": "2026-10-21T22:22:45",
+  "protocol": "strict fitting-only preprocessing; 70/30 outer split by default",
+  "selected_depth": "one common L per variant, minimizing validation MAE averaged over sensors and seeds",
+  "baseline_tuning": "fixed documented settings, NOT a tuned-baseline benchmark",
+  "uncertainty": "seed SD; conditional time-block CI; DM-HAC p; BH q and Holm adjusted p"
+}

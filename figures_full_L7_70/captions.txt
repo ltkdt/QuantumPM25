@@ -1,0 +1,15 @@
+fig01_model_mae: Test MAE by method and sensor; fixed AmpVQC-L7, chronological train/test 70%/30%.
+
+fig06_depth_sensitivity: Descriptive test MAE across available VQC depths; the marked depth is a user-specified setting, not a test-selected optimum.
+
+fig02_test_timeseries: Reference and calibrated predictions over the entire held-out period.
+
+fig03_error_distribution: Test absolute errors; boxes show Q1, median and Q3, whiskers use 1.5 IQR, individual outliers are retained.
+
+fig04_error_by_concentration: MAE by reference concentration; n is the number of test observations per bin. Empty bins produce gaps.
+
+fig05_test_scatter: AmpVQC-L7 predictions versus reference; dashed line denotes identity. All held-out samples are shown.
+
+fig07_training_curves: Training MSE and validation MAE are shown separately because the provided trainer logs different metrics and scales. The best recorded validation epoch is marked.
+
+fig08_raw_context: Full raw dataset for context; the chronological train/test boundary is marked. This is not a test-performance figure.
